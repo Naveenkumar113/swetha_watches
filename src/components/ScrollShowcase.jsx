@@ -39,7 +39,7 @@ const STEP_SWING_VARIANTS = {
 
 const TEXT_STEP_VARIANTS = {
   enter: (direction) => ({
-    y: direction >= 0 ? 22 : -22,
+    y: direction >= 0 ? 20 : -20,
     opacity: 0,
   }),
   center: {
@@ -47,12 +47,12 @@ const TEXT_STEP_VARIANTS = {
     opacity: 1,
   },
   exit: (direction) => ({
-    y: direction >= 0 ? -18 : 18,
+    y: direction >= 0 ? -16 : 16,
     opacity: 0,
   }),
 };
 
-function HorologyBezelRing({ dialRotate, shouldReduceMotion }) {
+function WatchBezelRing({ dialRotate, shouldReduceMotion }) {
   const ticks = Array.from({ length: 60 }, (_, idx) => idx);
 
   return (
@@ -110,7 +110,7 @@ function HorologyBezelRing({ dialRotate, shouldReduceMotion }) {
 
 export default function ScrollShowcase() {
   const runwayRef = useRef(null);
-  const stageRef = useRef(null);
+  const frameRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
 
   const [[activeIndex, direction], setStepState] = useState([0, 1]);
@@ -126,7 +126,6 @@ export default function ScrollShowcase() {
     mass: 0.6,
   });
 
-  // Clean one-by-one step transitions (down = forward 01->04, up = backward 04->01)
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
     const nextIndex = Math.min(
       STAGE_WATCHES.length - 1,
@@ -138,15 +137,13 @@ export default function ScrollShowcase() {
     });
   });
 
-  // Scroll-linked continuous 3D bezel rotation + subtle mid-step breath tilt
   const dialRotate = useTransform(smoothProgress, [0, 1], [0, 360]);
-  const scrollBreathY = useTransform(
+  const scrollTiltY = useTransform(
     smoothProgress,
     [0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1],
     [4, 0, -4, 0, 4, 0, -4, 0, 3]
   );
 
-  // Interactive pointer / touch 3D stage tilt
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const smoothX = useSpring(pointerX, { stiffness: 160, damping: 22, mass: 0.55 });
@@ -155,38 +152,35 @@ export default function ScrollShowcase() {
   const pointerRotateY = useTransform(smoothX, [-0.5, 0.5], [-10, 10]);
   const pointerRotateX = useTransform(smoothY, [-0.5, 0.5], [8, -8]);
 
-  const combinedStageRotateY = useTransform(
-    [pointerRotateY, scrollBreathY],
-    ([pY, sY]) => pY + sY
-  );
+  const combinedRotateY = useTransform([pointerRotateY, scrollTiltY], ([pY, sY]) => pY + sY);
 
   const sheenX = useTransform(smoothX, [-0.5, 0.5], [15, 85]);
   const sheenY = useTransform(smoothY, [-0.5, 0.5], [15, 85]);
   const crystalSheen = useMotionTemplate`radial-gradient(circle at ${sheenX}% ${sheenY}%, rgba(255, 255, 255, 0.26) 0%, rgba(224, 242, 254, 0.1) 32%, transparent 64%)`;
 
-  function updatePointerTilt(clientX, clientY) {
-    if (shouldReduceMotion || !stageRef.current) return;
-    const rect = stageRef.current.getBoundingClientRect();
+  function updateTilt(clientX, clientY) {
+    if (shouldReduceMotion || !frameRef.current) return;
+    const rect = frameRef.current.getBoundingClientRect();
     pointerX.set((clientX - rect.left) / rect.width - 0.5);
     pointerY.set((clientY - rect.top) / rect.height - 0.5);
   }
 
   function handlePointerMove(event) {
-    updatePointerTilt(event.clientX, event.clientY);
+    updateTilt(event.clientX, event.clientY);
   }
 
   function handleTouchMove(event) {
     if (event.touches.length > 0) {
-      updatePointerTilt(event.touches[0].clientX, event.touches[0].clientY);
+      updateTilt(event.touches[0].clientX, event.touches[0].clientY);
     }
   }
 
-  function resetPointerTilt() {
+  function resetTilt() {
     pointerX.set(0);
     pointerY.set(0);
   }
 
-  function scrollToStep(targetIndex) {
+  function jumpToWatch(targetIndex) {
     setStepState(([prev]) => [targetIndex, targetIndex >= prev ? 1 : -1]);
     if (!runwayRef.current) return;
     const rect = runwayRef.current.getBoundingClientRect();
@@ -204,29 +198,28 @@ export default function ScrollShowcase() {
 
   return (
     <section
-      id="showcase"
+      id="watches"
       ref={runwayRef}
       className="relative h-[360vh] bg-gradient-to-b from-slate-50 via-glacier/45 to-white"
-      aria-label="One-by-one 3D scroll watch showcase"
+      aria-label="Featured watches"
     >
       <div className="sticky top-0 flex min-h-screen w-full items-center overflow-hidden pt-16">
         <div className="mx-auto w-full max-w-6xl px-4 py-4 sm:px-6 sm:py-8 lg:px-8">
-          {/* Minimal Stage Header + Step Rail */}
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3 sm:mb-8">
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-cobalt">
-                3D Scroll Showcase
+                Featured Watches
               </p>
               <h2 className="mt-0.5 font-heading text-xl font-extrabold tracking-tight text-midnight sm:text-3xl">
-                Four Signature Styles
+                Showroom Highlights
               </h2>
             </div>
 
-            <div className="flex items-center gap-2">
-              <span className="mr-1 font-mono text-xs font-bold text-midnight sm:text-sm">
-                {activeWatch.stepNumber} / 04
+            <div className="flex items-center gap-2.5">
+              <span className="font-mono text-xs font-bold text-midnight sm:text-sm">
+                {activeWatch.stepLabel}
               </span>
-              <div className="flex items-center gap-1.5" role="tablist" aria-label="Watch stages">
+              <div className="flex items-center gap-1.5" role="tablist" aria-label="Watch selection">
                 {STAGE_WATCHES.map((item, idx) => {
                   const isCurrent = idx === activeIndex;
                   return (
@@ -235,12 +228,10 @@ export default function ScrollShowcase() {
                       type="button"
                       role="tab"
                       aria-selected={isCurrent}
-                      aria-label={`Stage ${item.stepNumber}: ${item.title}`}
-                      onClick={() => scrollToStep(idx)}
+                      aria-label={item.title}
+                      onClick={() => jumpToWatch(idx)}
                       className={`h-2.5 rounded-full transition-all duration-300 ${
-                        isCurrent
-                          ? 'w-8 bg-cobalt'
-                          : 'w-2.5 bg-slate-300 hover:bg-cobalt/50'
+                        isCurrent ? 'w-8 bg-cobalt' : 'w-2.5 bg-slate-300 hover:bg-cobalt/50'
                       }`}
                     />
                   );
@@ -249,16 +240,15 @@ export default function ScrollShowcase() {
             </div>
           </div>
 
-          {/* Open Spatial 3D Layout (No Cramped Card Wrapper) */}
           <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-12">
-            {/* Left / Top: True 3D Stage */}
+            {/* Watch Visual Frame */}
             <div className="lg:col-span-6">
               <div
-                ref={stageRef}
+                ref={frameRef}
                 onMouseMove={handlePointerMove}
-                onMouseLeave={resetPointerTilt}
+                onMouseLeave={resetTilt}
                 onTouchMove={handleTouchMove}
-                onTouchEnd={resetPointerTilt}
+                onTouchEnd={resetTilt}
                 style={{ perspective: 1400, transformStyle: 'preserve-3d' }}
                 className="relative mx-auto flex h-56 w-full max-w-[480px] items-center justify-center sm:h-80 lg:h-[400px]"
               >
@@ -268,19 +258,17 @@ export default function ScrollShowcase() {
                       ? { transformStyle: 'preserve-3d' }
                       : {
                           rotateX: pointerRotateX,
-                          rotateY: combinedStageRotateY,
+                          rotateY: combinedRotateY,
                           transformStyle: 'preserve-3d',
                         }
                   }
                   className="relative flex h-full w-full items-center justify-center"
                 >
-                  {/* Background 3D Watch-Chapter Ring (translateZ -70px) */}
-                  <HorologyBezelRing
+                  <WatchBezelRing
                     dialRotate={dialRotate}
                     shouldReduceMotion={shouldReduceMotion}
                   />
 
-                  {/* Foreground 3D One-by-One Swing Watch Frame */}
                   <AnimatePresence mode="sync" custom={direction} initial={false}>
                     <motion.div
                       key={activeWatch.id}
@@ -319,7 +307,7 @@ export default function ScrollShowcase() {
               </div>
             </div>
 
-            {/* Right / Bottom: Spacious Editorial Watch Information */}
+            {/* Customer-Focused Watch Details */}
             <div className="lg:col-span-6">
               <div className="mx-auto max-w-lg lg:mx-0">
                 <AnimatePresence mode="wait" custom={direction} initial={false}>
@@ -333,7 +321,7 @@ export default function ScrollShowcase() {
                     transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   >
                     <p className="text-xs font-semibold uppercase tracking-wider text-cobalt">
-                      {activeWatch.stepNumber} · {activeWatch.craftBadge}
+                      {activeWatch.stepLabel} · {activeWatch.occasionTag}
                     </p>
 
                     <h3 className="mt-2 font-heading text-2xl font-extrabold tracking-tight text-midnight sm:text-3xl">
@@ -341,7 +329,7 @@ export default function ScrollShowcase() {
                     </h3>
 
                     <p className="mt-1 text-sm font-medium text-coolslate">
-                      {activeWatch.specLabel}
+                      {activeWatch.subtitle}
                     </p>
 
                     <p className="mt-3.5 text-sm leading-relaxed text-coolslate sm:text-base">
@@ -377,7 +365,6 @@ export default function ScrollShowcase() {
             </div>
           </div>
 
-          {/* Scroll Progress Hairline */}
           <div className="mt-5 flex items-center gap-4 px-1 sm:mt-8">
             <div className="h-1 flex-1 overflow-hidden rounded-full bg-slate-200">
               <motion.div
@@ -385,8 +372,8 @@ export default function ScrollShowcase() {
                 className="h-full origin-left bg-cobalt"
               />
             </div>
-            <span className="shrink-0 text-xs font-medium text-coolslate">
-              Scroll down for next · up for previous
+            <span className="shrink-0 font-mono text-xs font-medium text-coolslate">
+              {activeWatch.stepLabel}
             </span>
           </div>
         </div>

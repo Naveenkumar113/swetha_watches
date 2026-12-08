@@ -25,7 +25,7 @@ export default function Hero() {
       ref={heroRef}
       className="relative isolate overflow-hidden border-b border-sky-100 bg-white"
     >
-      {/* Full-bleed Mechanical Watch Gear Backdrop with Scroll Parallax */}
+      {/* Watch Movement Backdrop */}
       <motion.div
         style={shouldReduceMotion ? undefined : { y: gearY, scale: gearScale }}
         className="pointer-events-none absolute -inset-6 -z-20"
@@ -40,14 +40,13 @@ export default function Hero() {
         />
       </motion.div>
 
-      {/* Light frost-sky veil keeping ~60% of golden/steel gear detail visible */}
+      {/* Light frost-sky veil keeping ~60% of watch movement detail visible */}
       <div
         className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-white/35 via-sky-50/40 to-slate-50/85 backdrop-blur-[1.5px]"
         aria-hidden="true"
       />
-      {/* Gentle left-side contrast gradient behind copy without boxy edges */}
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-white/65 via-white/30 to-transparent"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-white/70 via-white/35 to-transparent"
         aria-hidden="true"
       />
 
@@ -60,26 +59,25 @@ export default function Hero() {
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-midnight shadow-sm backdrop-blur-sm">
             <MapPin className="h-3.5 w-3.5 shrink-0 text-cobalt" aria-hidden="true" />
-            <span>{SHOWROOM_INFO.landmark} · Thanjavur District</span>
+            <span>{SHOWROOM_INFO.landmark}, Thanjavur District</span>
           </div>
 
           <p className="mt-5 font-tamil text-sm font-bold tracking-wide text-cobalt sm:text-base">
             {SHOWROOM_INFO.tamilLocationTag}
           </p>
 
-          <h1 className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-midnight sm:text-5xl lg:leading-[1.1]">
-            Swetha Watches — Precision Timepieces &amp; Watch Care.
+          <h1 className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-midnight sm:text-5xl lg:leading-[1.12]">
+            {SHOWROOM_INFO.brandName}
           </h1>
 
-          <p className="mt-5 max-w-xl text-base font-medium leading-relaxed text-midnight/90 sm:text-lg">
-            Retail watch showroom and repair counter at Thirukattupalli Bus Stand—trusted across
-            Thanjavur District for classic wristwatches, original battery replacements, strap
-            sizing, and careful movement servicing.
+          <p className="mt-4 max-w-xl text-base font-medium leading-relaxed text-midnight/90 sm:text-lg">
+            Quality wristwatches for every occasion alongside trusted battery, strap, and watch
+            repair care at Thirukattupalli Bus Stand.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <a
-              href={getWhatsAppUrl('Showroom Timepieces & Watch Care')}
+              href={getWhatsAppUrl('Wristwatches & Watch Repair')}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-cobalt px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-blue-800"
@@ -97,10 +95,10 @@ export default function Hero() {
             </a>
 
             <a
-              href="#showcase"
+              href="#watches"
               className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-sm font-semibold text-cobalt transition-colors hover:text-midnight"
             >
-              <span>Scroll 3D Watches</span>
+              <span>View Watches</span>
               <ArrowDown className="h-4 w-4 shrink-0" aria-hidden="true" />
             </a>
           </div>
@@ -109,18 +107,18 @@ export default function Hero() {
         <div className="mt-12 grid grid-cols-1 gap-6 border-t border-midnight/15 pt-7 sm:grid-cols-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-cobalt">
-              Showroom Focus
+              Watch Collection
             </p>
             <p className="mt-1 text-sm font-semibold text-midnight">
-              Chronographs, Everyday &amp; Roman Dress Watches
+              Classic, Everyday &amp; Formal Timepieces
             </p>
           </div>
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-cobalt">
-              In-House Bench
+              Repair Counter
             </p>
             <p className="mt-1 text-sm font-semibold text-midnight">
-              Original Cells, Straps &amp; Movement Repair
+              Original Batteries, Straps &amp; Servicing
             </p>
           </div>
           <div>

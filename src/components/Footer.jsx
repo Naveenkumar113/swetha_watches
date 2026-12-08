@@ -29,8 +29,8 @@ export default function Footer() {
             </div>
 
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
-              Retail watch showroom and precision repair counter at Thirukattupalli Bus Stand,
-              serving Thirukattupalli, Thanjavur, Budalur, and Trichy.
+              Watch showroom and repair shop at Thirukattupalli Bus Stand, serving Thirukattupalli,
+              Thanjavur, Budalur, and Trichy.
             </p>
 
             <p className="mt-4 text-xs font-medium text-slate-400">{SHOWROOM_INFO.hours}</p>
@@ -39,7 +39,7 @@ export default function Footer() {
           {/* Navigation */}
           <div className="lg:col-span-3">
             <h3 className="font-heading text-xs font-semibold uppercase tracking-wider text-white">
-              Navigation
+              Quick Links
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
@@ -48,8 +48,8 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#showcase" className="transition-colors hover:text-sky-300">
-                  3D Watch Stage
+                <a href="#watches" className="transition-colors hover:text-sky-300">
+                  Watches
                 </a>
               </li>
               <li>
@@ -59,7 +59,7 @@ export default function Footer() {
               </li>
               <li>
                 <a href="#showroom" className="transition-colors hover:text-sky-300">
-                  Showroom Directions
+                  Visit Showroom
                 </a>
               </li>
             </ul>

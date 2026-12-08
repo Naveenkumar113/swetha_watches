@@ -20,86 +20,86 @@ export const SHOWROOM_INFO = {
 
 export const HERO_MECHANICAL_BACKDROP = {
   image: '/images/360_F_1480704570_AKdBcqgjW4ifbMJJRpj6OxlgYIhhLezV.jpg',
-  alt: 'Intricate golden and steel mechanical watch gears inside a precision timepiece movement',
+  alt: 'Close-up of golden and steel watch movement gears at Swetha Watches',
 };
 
 export const STAGE_WATCHES = [
   {
-    id: 'heritage-chronograph',
-    stepNumber: '01',
-    title: 'Heritage Chronograph',
-    specLabel: 'Chronometer Dial · Tachymeter & Steel Link',
-    craftBadge: 'Mechanical & Collector Style',
+    id: 'classic-wristwatch',
+    stepLabel: '1 / 4',
+    title: 'Classic Wristwatch',
+    subtitle: 'Brown Dial · Steel & Bronze Link Band',
+    occasionTag: 'Wedding & Gift Favorite',
     description:
-      'Chocolate-brown three-register chronograph paired with a brushed steel and warm bronze bracelet. Chosen for milestone gifting, wedding occasions, and collectors across Thanjavur District.',
-    counterNote: 'Complimentary bracelet link sizing at our Thirukattupalli Bus Stand counter.',
+      'A classic timepiece with a warm brown dial and sturdy metal bracelet—popular with families in Thirukattupalli for weddings, anniversaries, and special gifts.',
+    counterNote: 'Complimentary bracelet sizing at our Thirukattupalli Bus Stand counter.',
     image: '/images/watch-omega-seamaster-1957-chronometer-wallpaper-preview.jpg',
     filename: 'watch-omega-seamaster-1957-chronometer-wallpaper-preview.jpg',
-    alt: 'Heritage Chronograph wristwatch with chocolate brown dial, subdials, and steel two-tone bracelet',
+    alt: 'Classic wristwatch with brown dial and steel bracelet at Swetha Watches Thirukattupalli',
   },
   {
-    id: 'classic-steel-everyday',
-    stepNumber: '02',
-    title: 'Classic Steel Everyday',
-    specLabel: 'Slate Charcoal Dial · Gold-Tone Indices',
-    craftBadge: 'Daily Precision Wear',
+    id: 'everyday-steel-watch',
+    stepLabel: '2 / 4',
+    title: 'Everyday Steel Watch',
+    subtitle: 'Grey Dial · Gold-Tone Numbers & Steel Band',
+    occasionTag: 'Daily Office & Travel',
     description:
-      'Engineered for clear timekeeping from morning bus commutes through busy workdays, combining bold gold-tone numerals against a slate dial and multi-link stainless bracelet.',
-    counterNote: 'Backed by same-day original silver-oxide battery swaps and clasp tuning.',
+      'Easy to read at a glance from morning travel through busy workdays, featuring bold gold-tone numbers and a comfortable stainless steel strap.',
+    counterNote: 'Backed by quick original battery changes and strap link adjustments.',
     image: '/images/pexels-photo-190819.avif',
     filename: 'pexels-photo-190819.avif',
-    alt: 'Classic Steel Everyday wristwatch with slate grey dial, gold numerals, and stainless steel band',
+    alt: 'Everyday stainless steel watch with grey dial and gold-tone hour numbers',
   },
   {
-    id: 'precision-sport-dial',
-    stepNumber: '03',
-    title: 'Precision Sport Dial',
-    specLabel: 'Sculpted Gold-Tone Frame · Burgundy Strap',
-    craftBadge: 'Tailored Case Architecture',
+    id: 'sports-chronograph',
+    stepLabel: '3 / 4',
+    title: 'Sports Chronograph',
+    subtitle: 'Gold-Tone Square Case · Burgundy Leather Strap',
+    occasionTag: 'Smart Casual Wear',
     description:
-      'Architectural rectangular bezel housing crisp Arabic numerals and a supple stitched burgundy strap—fitting comfortably under formal cuffs or weekend casual attire.',
-    counterNote: 'Leather strap replacements and spring-pin checks fitted cleanly while you wait.',
+      'Distinct square gold-tone watch with crisp black numbers on a cream dial and a soft burgundy leather strap that sits comfortably on the wrist.',
+    counterNote: 'Fresh leather straps and pin replacements fitted while you wait.',
     image: '/images/30224c37-bc6e-454e-b551-aa1796bd1161.png',
     filename: '30224c37-bc6e-454e-b551-aa1796bd1161.png',
-    alt: 'Sculpted gold-tone square wristwatch with cream Arabic dial and burgundy leather strap',
+    alt: 'Gold-tone square wristwatch with cream dial and burgundy leather strap',
   },
   {
-    id: 'timeless-roman-dress',
-    stepNumber: '04',
-    title: 'Timeless Roman Dress Watch',
-    specLabel: 'Cream Dial · Small Seconds & Suede Strap',
-    craftBadge: 'Formal & Heritage Elegance',
+    id: 'dress-watch',
+    stepLabel: '4 / 4',
+    title: 'Dress Watch',
+    subtitle: 'Cream Dial · Roman Numerals & Tan Suede Strap',
+    occasionTag: 'Formal & Festive Wear',
     description:
-      'Warm cream face displaying traditional Roman numerals, a dedicated 60-second subdial at six o’clock, and a tactile tan suede strap tailored for classic occasions.',
-    counterNote: 'Careful crystal cleaning, seal inspection, and precision movement care in-house.',
+      'Clean cream dial with classic Roman numerals, a small seconds hand, and a soft tan strap crafted for traditional functions and formal outfits.',
+    counterNote: 'Watch glass replacement, cleaning, and regular servicing available in-store.',
     image: '/images/c4d4b992-cff6-466c-8a4a-7be75c5f3593.png',
     filename: 'c4d4b992-cff6-466c-8a4a-7be75c5f3593.png',
-    alt: 'Timeless Roman Dress Watch with warm cream dial, small seconds subdial, and tan suede strap',
+    alt: 'Dress watch with cream Roman numeral dial and tan suede strap',
   },
 ];
 
 export const WATCH_CARE_ITEMS = [
   {
     code: '01',
-    title: 'Original Battery Replacement',
+    title: 'Battery Change',
     detail:
-      'Genuine silver-oxide and lithium cells matched accurately to your calibre, installed with dust-free terminal cleaning and caseback gasket checks.',
+      'Original silver-oxide and lithium watch batteries fitted cleanly while you wait, along with dust cleaning and back-seal checks.',
   },
   {
     code: '02',
-    title: 'Strap & Link Sizing',
+    title: 'Strap & Link Adjustment',
     detail:
-      'Scratch-free metal chain adjustment, clasp alignment, spring-bar replacement, and fresh leather, mesh, or stainless steel strap fitting.',
+      'Metal chain link sizing, pin and clasp repair, and fresh leather, mesh, or stainless steel straps fitted neatly to your wrist.',
   },
   {
     code: '03',
-    title: 'Mechanical & Quartz Servicing',
+    title: 'Watch Servicing',
     detail:
-      'Full inspection for stopped movements, moisture fogging, crown and stem repairs, watch crystal replacement, and timing calibration.',
+      'Careful repair for stopped watches, moisture fogging, crown and stem issues, broken watch glass, and quartz or mechanical servicing.',
   },
 ];
 
-export function getWhatsAppUrl(topic = 'Swetha Watches Showroom Enquiry') {
+export function getWhatsAppUrl(topic = 'Swetha Watches Enquiry') {
   const message = `Hello Swetha Watches (Thirukattupalli Bus Stand), I would like to enquire about ${topic}.`;
   return `${SHOWROOM_INFO.whatsappBase}?text=${encodeURIComponent(message)}`;
 }

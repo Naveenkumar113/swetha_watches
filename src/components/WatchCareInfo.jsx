@@ -19,14 +19,14 @@ export default function WatchCareInfo() {
           className="max-w-2xl"
         >
           <p className="text-xs font-semibold uppercase tracking-widest text-cobalt">
-            Watch Care Strip
+            Watch Care
           </p>
           <h2 className="mt-2 font-heading text-2xl font-extrabold tracking-tight text-midnight sm:text-3xl">
-            In-House Repair &amp; Maintenance at Thirukattupalli Bus Stand
+            Watch Repair &amp; Servicing at Thirukattupalli Bus Stand
           </h2>
           <p className="mt-3 text-base leading-relaxed text-coolslate">
-            Transparent counter care for everyday quartz pieces and cherished mechanical watches—no
-            appointment needed during showroom hours.
+            Walk in during showroom hours for quick battery replacements, strap resizing, and
+            dependable watch servicing.
           </p>
         </motion.div>
 
@@ -53,11 +53,11 @@ export default function WatchCareInfo() {
 
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-sky-200 pt-6 sm:flex-row sm:items-center">
           <p className="text-sm font-medium text-midnight">
-            Questions about battery sizing, strap fitting, or repair timing?
+            Need a battery check, strap fit, or repair estimate?
           </p>
           <div className="flex flex-wrap gap-3">
             <a
-              href={getWhatsAppUrl('Watch Care & Service Enquiry')}
+              href={getWhatsAppUrl('Watch Care & Repair')}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-cobalt px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-blue-800 sm:text-sm"

@@ -4,7 +4,7 @@ import { SHOWROOM_INFO } from '../data/showroomData';
 import WatchEmblem from './WatchEmblem';
 
 const NAV_LINKS = [
-  { label: 'Horology Stage', href: '#showcase' },
+  { label: 'Watches', href: '#watches' },
   { label: 'Watch Care', href: '#watch-care' },
   { label: 'Showroom', href: '#showroom' },
 ];
