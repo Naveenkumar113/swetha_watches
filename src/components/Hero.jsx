@@ -16,8 +16,8 @@ export default function Hero() {
     offset: ['start start', 'end start'],
   });
 
-  const gearY = useTransform(scrollYProgress, [0, 1], ['0%', '16%']);
-  const gearScale = useTransform(scrollYProgress, [0, 1], [1.04, 1.15]);
+  const gearY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
+  const gearScale = useTransform(scrollYProgress, [0, 1], [1.04, 1.16]);
 
   return (
     <section
@@ -25,7 +25,7 @@ export default function Hero() {
       ref={heroRef}
       className="relative isolate overflow-hidden border-b border-sky-100 bg-white"
     >
-      {/* Full-bleed Mechanical Watch Movement Backdrop with Scroll-Linked Parallax */}
+      {/* Full-bleed Mechanical Watch Gear Backdrop with Scroll Parallax */}
       <motion.div
         style={shouldReduceMotion ? undefined : { y: gearY, scale: gearScale }}
         className="pointer-events-none absolute -inset-6 -z-20"
@@ -40,14 +40,14 @@ export default function Hero() {
         />
       </motion.div>
 
-      {/* Balanced Translucent Frosted Veil keeping ~60% of golden/steel gears visible */}
+      {/* Light frost-sky veil keeping ~60% of golden/steel gear detail visible */}
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-white/40 via-sky-50/45 to-slate-50/85 backdrop-blur-[2px]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-white/35 via-sky-50/40 to-slate-50/85 backdrop-blur-[1.5px]"
         aria-hidden="true"
       />
-      {/* Directional readability aura solely behind left editorial copy */}
+      {/* Gentle left-side contrast gradient behind copy without boxy edges */}
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-white/75 via-white/35 to-transparent"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-white/65 via-white/30 to-transparent"
         aria-hidden="true"
       />
 
@@ -71,10 +71,10 @@ export default function Hero() {
             Swetha Watches — Precision Timepieces &amp; Watch Care.
           </h1>
 
-          <p className="mt-5 max-w-xl text-base font-medium leading-relaxed text-midnight/85 sm:text-lg">
-            Your neighborhood retail watch showroom and in-house repair center at Thirukattupalli
-            Bus Stand—trusted across Thanjavur District for classic wristwatches, original battery
-            replacements, strap sizing, and careful movement servicing.
+          <p className="mt-5 max-w-xl text-base font-medium leading-relaxed text-midnight/90 sm:text-lg">
+            Retail watch showroom and repair counter at Thirukattupalli Bus Stand—trusted across
+            Thanjavur District for classic wristwatches, original battery replacements, strap
+            sizing, and careful movement servicing.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -100,36 +100,36 @@ export default function Hero() {
               href="#showcase"
               className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-sm font-semibold text-cobalt transition-colors hover:text-midnight"
             >
-              <span>Explore 3D Watch Stage</span>
+              <span>Scroll 3D Watches</span>
               <ArrowDown className="h-4 w-4 shrink-0" aria-hidden="true" />
             </a>
           </div>
         </motion.div>
 
-        <dl className="mt-12 grid grid-cols-1 gap-4 rounded-2xl border border-white/80 bg-white/75 p-5 shadow-sm backdrop-blur-md sm:grid-cols-3 sm:gap-6">
+        <div className="mt-12 grid grid-cols-1 gap-6 border-t border-midnight/15 pt-7 sm:grid-cols-3">
           <div>
-            <dt className="text-xs font-semibold uppercase tracking-wider text-cobalt">
+            <p className="text-xs font-semibold uppercase tracking-wider text-cobalt">
               Showroom Focus
-            </dt>
-            <dd className="mt-1 text-sm font-semibold text-midnight">
+            </p>
+            <p className="mt-1 text-sm font-semibold text-midnight">
               Chronographs, Everyday &amp; Roman Dress Watches
-            </dd>
+            </p>
           </div>
           <div>
-            <dt className="text-xs font-semibold uppercase tracking-wider text-cobalt">
+            <p className="text-xs font-semibold uppercase tracking-wider text-cobalt">
               In-House Bench
-            </dt>
-            <dd className="mt-1 text-sm font-semibold text-midnight">
+            </p>
+            <p className="mt-1 text-sm font-semibold text-midnight">
               Original Cells, Straps &amp; Movement Repair
-            </dd>
+            </p>
           </div>
           <div>
-            <dt className="text-xs font-semibold uppercase tracking-wider text-cobalt">
+            <p className="text-xs font-semibold uppercase tracking-wider text-cobalt">
               Showroom Hours
-            </dt>
-            <dd className="mt-1 text-sm font-semibold text-midnight">{SHOWROOM_INFO.hours}</dd>
+            </p>
+            <p className="mt-1 text-sm font-semibold text-midnight">{SHOWROOM_INFO.hours}</p>
           </div>
-        </dl>
+        </div>
       </div>
     </section>
   );
