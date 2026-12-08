@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+
+# Environment & local files
+.env
+.env.*
+*.local
+.DS_Store
+*.log
+
+# Unused local image archive (active assets live in public/images/)
+/images/
